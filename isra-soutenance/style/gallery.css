@@ -1,0 +1,77 @@
+/* ============================================================
+   gallery.css — masonry photo grid + lightbox
+   ============================================================ */
+
+.gallery{
+  column-count:3;
+  column-gap:14px;
+}
+@media (max-width:760px){.gallery{column-count:2;column-gap:12px;}}
+@media (max-width:430px){.gallery{column-count:1;}}
+
+.gallery .g-item{
+  break-inside:avoid;
+  margin-bottom:14px;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:var(--shadow-soft);
+  border:5px solid #fff;
+  cursor:pointer;
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .6s ease,transform .6s ease,box-shadow .25s ease;
+  background:#fff;
+}
+.gallery .g-item.is-in{opacity:1;transform:none;}
+.gallery .g-item:hover{box-shadow:var(--shadow);}
+.gallery .g-item img{
+  width:100%;
+  display:block;
+  transition:transform .4s ease;
+}
+.gallery .g-item:hover img{transform:scale(1.04);}
+
+/* lightbox */
+.lightbox{
+  position:fixed;
+  inset:0;
+  z-index:80;
+  background:rgba(46,59,71,.82);
+  backdrop-filter:blur(6px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.lightbox[hidden]{display:none;}
+.lb-img{
+  max-width:92vw;
+  max-height:86vh;
+  border-radius:14px;
+  border:6px solid #fff;
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.5);
+}
+.lb-close,.lb-nav{
+  position:absolute;
+  background:rgba(255,255,255,.92);
+  color:var(--ink);
+  border:none;
+  cursor:pointer;
+  font-family:var(--font-display);
+  border-radius:999px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-soft);
+  transition:transform .15s ease,background .2s ease;
+}
+.lb-close{top:18px;right:18px;width:44px;height:44px;font-size:1.2rem;}
+.lb-nav{top:50%;transform:translateY(-50%);width:52px;height:52px;font-size:1.8rem;line-height:1;}
+.lb-prev{left:14px;}
+.lb-next{right:14px;}
+.lb-close:hover{background:var(--apricot);transform:scale(1.06);}
+.lb-nav:hover{background:var(--sky);}
+.lb-prev:hover{transform:translateY(-50%) scale(1.08);}
+.lb-next:hover{transform:translateY(-50%) scale(1.08);}
+
+@media (max-width:520px){
+  .lb-nav{width:42px;height:42px;font-size:1.4rem;}
+}

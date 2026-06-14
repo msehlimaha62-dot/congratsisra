@@ -1,0 +1,82 @@
+/* ============================================================
+   journey.css — git-log style commit timeline (light & playful)
+   ============================================================ */
+
+.journey .commits{
+  list-style:none;
+  margin:0;
+  padding:0;
+  position:relative;
+}
+.journey .commits::before{
+  content:"";
+  position:absolute;
+  left:7px;
+  top:8px;
+  bottom:8px;
+  width:2px;
+  background:linear-gradient(var(--sky),var(--mint),var(--apricot));
+  border-radius:2px;
+}
+
+.commit{
+  position:relative;
+  padding:0 0 26px 38px;
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+.commit.is-in{opacity:1;transform:none;}
+.commit:last-child{padding-bottom:0;}
+
+.commit .hash{
+  position:absolute;
+  left:0;
+  top:2px;
+  width:16px;height:16px;
+  border-radius:50%;
+  background:#fff;
+  border:3px solid var(--sky);
+  font-size:0;
+  z-index:1;
+}
+.commit:nth-child(2) .hash{border-color:var(--num);}
+.commit:nth-child(3) .hash{border-color:var(--fn);}
+.commit:nth-child(4) .hash{border-color:var(--str);}
+.commit:nth-child(5) .hash{border-color:var(--sky);}
+.commit.is-release .hash{
+  border-color:var(--fn);
+  background:var(--butter);
+  box-shadow:0 0 0 5px rgba(246,227,143,.4);
+}
+
+.commit-body h3{
+  font-family:var(--font-mono);
+  font-weight:700;
+  font-size:clamp(.95rem,2.8vw,1.1rem);
+  margin:0 0 .35rem;
+  color:var(--ink);
+  line-height:1.4;
+}
+.commit-body p{
+  margin:0;
+  color:var(--ink-soft);
+  font-size:clamp(.92rem,2.5vw,1rem);
+  max-width:54ch;
+}
+.commit .tag{
+  display:inline-block;
+  font-family:var(--font-mono);
+  font-size:.82rem;
+  background:var(--butter);
+  color:var(--ink);
+  padding:.05em .5em;
+  border-radius:6px;
+  margin-left:.2em;
+}
+.is-release .commit-body h3{font-size:clamp(1rem,3vw,1.2rem);}
+
+/* the little hash label that appears before each message */
+.commit .hash::after{
+  content:attr(data-h);
+}
